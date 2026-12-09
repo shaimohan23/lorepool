@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Tools
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Fetched datasets and harness output. Do not commit these.
+data/
+logs/
+*.parquet
+*.jsonl
+# SWE-bench 5.x writes <model>.<run_id>.json in the working directory.
+gold.*.json
+.cache/
+.huggingface/
+
+# Local environment
+.env
+*.log
