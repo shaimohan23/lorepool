@@ -1,0 +1,48 @@
+[project]
+name = "lorepool"
+version = "0.1.0"
+description = "Shared team memory for coding agents, and the Lorepool-Bench replay harness."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "huggingface_hub>=0.26",
+    "mcp>=2.3,<3",
+    "pyarrow>=18",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+swebench = ["swebench>=4.1"]
+
+[project.scripts]
+lorepool = "lorepool.server:main"
+lorepool-aidev = "lorepool_bench.aidev:main"
+lorepool-swebench-smoke = "lorepool_bench.swebench_smoke:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["lorepool", "lorepool_bench"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["lorepool", "lorepool_bench", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
