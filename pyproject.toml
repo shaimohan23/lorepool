@@ -1,7 +1,7 @@
 [project]
 name = "lorepool"
 version = "0.1.0"
-description = "Shared team memory for coding agents, and the Lorepool-Bench replay harness."
+description = "Shared-memory MCP server for coding agents. Lorepool-Bench scoring is not implemented."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }

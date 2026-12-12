@@ -26,3 +26,9 @@ gold.*.json
 # Local environment
 .env
 *.log
+
+# SQLite database created by a local lorepool process
+.lorepool/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
